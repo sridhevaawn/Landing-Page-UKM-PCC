@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#071a35" />
+    <meta name="description" content="Polytechnic Computer Club — ruang bertumbuh, berkolaborasi, dan berkarya di bidang teknologi." />
+    <title>PCC — Polytechnic Computer Club</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      .splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;overflow:hidden;color:#fff;background:radial-gradient(circle at 50% 42%,#12457d 0%,#071a35 46%,#020914 100%);font-family:"Space Grotesk",sans-serif;transition:clip-path .9s cubic-bezier(.76,0,.24,1),opacity .9s;clip-path:circle(150% at 50% 42%);animation:sp-failsafe .1s 12s forwards}
+      .splash.is-leaving{clip-path:circle(0% at 50% 42%);opacity:.4;pointer-events:none}
+      .splash canvas{position:absolute;inset:0;width:100%;height:100%}
+      .sp-floor{position:absolute;left:-50%;right:-50%;bottom:-8%;height:48%;background-image:linear-gradient(#64b5ff40 1px,transparent 1px),linear-gradient(90deg,#64b5ff40 1px,transparent 1px);background-size:56px 56px;transform:perspective(380px) rotateX(62deg);transform-origin:50% 100%;mask-image:linear-gradient(transparent,#000);animation:sp-floor 1.4s linear infinite}
+      .sp-content{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:20px;transition:transform .9s,opacity .5s}
+      .splash.is-leaving .sp-content{transform:scale(1.35);opacity:0}
+      .sp-stage{position:relative;width:230px;height:230px;perspective:800px;display:grid;place-items:center}
+      .sp-ring{position:absolute;inset:0;border-radius:50%;border:1px solid #75baff55;border-top:2px solid #9bd0ff;box-shadow:0 0 22px #3993df33}
+      .sp-ring:nth-child(1){animation:sp-ring1 3.2s linear infinite}
+      .sp-ring:nth-child(2){inset:-22px;animation:sp-ring2 4.1s linear infinite}
+      .sp-ring:nth-child(3){inset:18px;animation:sp-ring3 2.6s linear infinite}
+      .sp-logo{position:relative;width:128px;height:128px;transform-style:preserve-3d;animation:sp-enter 1.6s cubic-bezier(.2,.9,.25,1.15) .3s both,sp-sway 3s ease-in-out 1.9s infinite}
+      .sp-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:14px}
+      .sp-logo img:not(:last-child){filter:brightness(.45)}
+      .sp-hello{margin:44px 0 10px;font-size:clamp(30px,7vw,56px);font-weight:700;letter-spacing:-.03em;line-height:1.1;perspective:600px}
+      .sp-hello span{display:inline-block;white-space:pre;animation:sp-letter .7s cubic-bezier(.2,.9,.25,1.3) both;animation-delay:calc(1.3s + var(--i) * .055s)}
+      .sp-sub{margin:0;max-width:430px;font:400 14px/1.7 "DM Sans",sans-serif;color:#b6d3ef;animation:sp-up .7s 2.3s both}
+      .sp-name{margin:18px 0 0;font-size:10px;letter-spacing:.3em;color:#75baff;animation:sp-up .7s 2.8s both}
+      .sp-bar{width:220px;height:3px;margin-top:22px;background:#ffffff1f;overflow:hidden}
+      .sp-bar i{display:block;height:100%;background:linear-gradient(90deg,#2476ba,#b9e0ff);transform-origin:left;animation:sp-load 4.6s cubic-bezier(.4,0,.3,1) both}
+      .sp-skip{position:absolute;right:20px;bottom:20px;padding:10px 16px;background:#071a35aa;color:#fff;border:1px solid #ffffff45;font:600 11px "DM Sans",sans-serif;cursor:pointer}
+      @keyframes sp-floor{to{background-position:0 56px,0 0}}
+      @keyframes sp-ring1{from{transform:rotateX(70deg) rotateZ(0)}to{transform:rotateX(70deg) rotateZ(360deg)}}
+      @keyframes sp-ring2{from{transform:rotateY(66deg) rotateZ(360deg)}to{transform:rotateY(66deg) rotateZ(0)}}
+      @keyframes sp-ring3{from{transform:rotateX(55deg) rotateY(45deg) rotateZ(0)}to{transform:rotateX(55deg) rotateY(45deg) rotateZ(360deg)}}
+      @keyframes sp-enter{from{transform:translateZ(-900px) rotateY(-720deg) scale(.2);opacity:0}to{transform:none;opacity:1}}
+      @keyframes sp-sway{0%,100%{transform:rotateY(0)}25%{transform:rotateY(28deg) translateY(-7px)}75%{transform:rotateY(-28deg) translateY(-3px)}}
+      @keyframes sp-letter{from{opacity:0;transform:translateY(40px) rotateX(-95deg)}to{opacity:1;transform:none}}
+      @keyframes sp-up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+      @keyframes sp-load{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+      @keyframes sp-failsafe{to{visibility:hidden}}
+      @media(prefers-reduced-motion:reduce){.splash *{animation:none!important}}
+    </style>
+    <noscript><style>.splash{display:none}</style></noscript>
+  </head>
+  <body>
+    <div class="splash" id="splash" role="dialog" aria-label="Selamat datang di website PCC">
+      <canvas id="splashCanvas" aria-hidden="true"></canvas>
+      <div class="sp-floor" aria-hidden="true"></div>
+      <div class="sp-content">
+        <div class="sp-stage" aria-hidden="true">
+          <div class="sp-ring"></div><div class="sp-ring"></div><div class="sp-ring"></div>
+          <div class="sp-logo"><img src="/assets/logo-pcc.webp" alt="" style="transform:translateZ(-12px)"><img src="/assets/logo-pcc.webp" alt="" style="transform:translateZ(-9px)"><img src="/assets/logo-pcc.webp" alt="" style="transform:translateZ(-6px)"><img src="/assets/logo-pcc.webp" alt="" style="transform:translateZ(-3px)"><img src="/assets/logo-pcc.webp" alt="" style="transform:translateZ(0px)"></div>
+        </div>
+        <h2 class="sp-hello" aria-label="Selamat Datang"><span style="--i:0">S</span><span style="--i:1">e</span><span style="--i:2">l</span><span style="--i:3">a</span><span style="--i:4">m</span><span style="--i:5">a</span><span style="--i:6">t</span><span style="--i:7"> </span><span style="--i:8">D</span><span style="--i:9">a</span><span style="--i:10">t</span><span style="--i:11">a</span><span style="--i:12">n</span><span style="--i:13">g</span></h2>
+        <p class="sp-sub">Halo, pengunjung! Senang kamu mampir. Mari jelajahi ruang belajar, berkarya, dan berkolaborasi kami.</p>
+        <p class="sp-name">UKM POLYTECHNIC COMPUTER CLUB</p>
+        <div class="sp-bar" aria-hidden="true"><i></i></div>
+      </div>
+      <button type="button" class="sp-skip" id="splashSkip">Lewati ›</button>
+    </div>
+
+    <div id="app">
+      <header class="site-header" id="top">
+        <nav class="nav-wrap container">
+          <a class="brand" href="#top" aria-label="PCC beranda">
+            <img src="/assets/logo-pcc.webp" alt="Logo Polytechnic Computer Club" class="brand-logo">
+            <span class="brand-name">PCC<span>POLYTECHNIC COMPUTER CLUB</span></span>
+          </a>
+          <button class="menu-toggle" id="menuToggle" aria-label="Buka navigasi" aria-expanded="false">
+            <span></span><span></span>
+          </button>
+          <div class="nav-links" id="navLinks">
+            <a href="#top">Beranda</a>
+            <a href="#about">Tentang PCC</a>
+            <a href="#people">Struktur</a>
+            <a href="#activities">Kegiatan</a>
+            <a href="#gallery">Galeri</a>
+            <a class="nav-cta" href="#join">Gabung PCC <span>↗</span></a>
+          </div>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero section-shell">
+          <div class="hero-grid container">
+            <div class="hero-copy reveal">
+              <div class="eyebrow"><span class="eyebrow-dot"></span> STUDENT TECHNOLOGY COMMUNITY</div>
+              <h1 class="type-title" aria-label="Build skills. Shape the future.">
+                <span class="type-line" aria-hidden="true"><span class="type-ghost">Build skills.</span><span class="type-live"><span data-type="Build skills.">Build skills.</span></span></span>
+                <span class="type-line type-accent" aria-hidden="true"><span class="type-ghost">Shape the future.</span><span class="type-live"><span data-type="Shape the future.">Shape the future.</span></span></span>
+              </h1>
+              <p class="hero-lead">Wadah mahasiswa untuk belajar, berbagi, dan berkolaborasi dalam mengeksplorasi dunia komputer serta teknologi.</p>
+              <div class="hero-actions">
+                <a class="button button-primary" href="#about">Jelajahi PCC <span>↗</span></a>
+                <a class="button button-ghost" href="#activities"><span class="play-icon">▶</span> Lihat kegiatan</a>
+              </div>
+              <div class="hero-social" aria-label="Media sosial PCC">
+                <span class="social-label">IKUTI KAMI</span>
+                <ul class="social-list">
+                  <li><a class="social-link" style="--i:0" href="https://www.instagram.com/pccpolines?evlk=MWtxdmdxNzFta3g4Zg==" target="_blank" rel="noopener noreferrer" aria-label="Instagram PCC Polines" title="Instagram">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+                  <li><a class="social-link" style="--i:1" href="https://www.tiktok.com/@pcc.polines?_r=1&amp;_t=ZS-9BvK7Mf6qBu" target="_blank" rel="noopener noreferrer" aria-label="TikTok PCC Polines" title="TikTok">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-3.2v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.1 6.1 0 1 0 5.2 6V8.6a7.9 7.9 0 0 0 4.6 1.5V6.9a4.8 4.8 0 0 1-4.6-4.9Z"/></svg></a></li>
+                  <li><a class="social-link" style="--i:2" href="https://youtube.com/@ukmpccpolines?si=jHN1Eb-YCmdxAklT" target="_blank" rel="noopener noreferrer" aria-label="YouTube UKM PCC Polines" title="YouTube">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2C.5 9.1.5 12 .5 12s0 2.9.5 4.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-4.8.5-4.8s0-2.9-.5-4.8ZM9.7 15.5v-7l6 3.5-6 3.5Z"/></svg></a></li>
+                  <li><a class="social-link" style="--i:3" href="https://www.linkedin.com/company/ukm-polytechnic-computer-club/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn UKM Polytechnic Computer Club" title="LinkedIn">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11.5H3V9.75Zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6v5.9h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8v5.3h-4V9.75Z"/></svg></a></li>
+                </ul>
+              </div>
+              <div class="hero-note"><span class="note-line"></span><span>LEARN · CREATE · COLLABORATE</span></div>
+            </div>
+            <div class="hero-visual reveal">
+              <div class="visual-orbit orbit-one"></div>
+              <div class="visual-orbit orbit-two"></div>
+              <div class="visual-glow"></div>
+              <div class="visual-card">
+                <div class="visual-card-top"><span>POLYTECHNIC COMPUTER CLUB</span><span class="live-dot"></span></div>
+                <img src="/assets/logo-pcc.webp" alt="Logo PCC" class="hero-logo">
+                <div class="visual-card-bottom"><span>EST. STUDENT COMMUNITY</span><span>01 / PCC</span></div>
+              </div>
+              <div class="float-chip chip-top"><span class="chip-icon">⌘</span><span>TECH<br><b>COMMUNITY</b></span></div>
+              <div class="float-chip chip-bottom"><span class="chip-icon">✳</span><span>IDEAS INTO<br><b>REAL PROJECTS</b></span></div>
+              <div class="hero-index">01 — 06</div>
+            </div>
+          </div>
+          <div class="hero-bottom container"><span>SCROLL TO EXPLORE</span><span class="scroll-line"></span><span>01 / INTRODUCTION</span></div>
+        </section>
+
+        <section class="ticker" aria-label="Nilai PCC">
+          <div class="ticker-track"><span>LEARN BY DOING</span><i>✳</i><span>CREATE TOGETHER</span><i>✳</i><span>GROW WITH TECHNOLOGY</span><i>✳</i><span>LEARN BY DOING</span><i>✳</i><span>CREATE TOGETHER</span><i>✳</i></div>
+        </section>
+
+        <section class="section section-light" id="about">
+          <div class="container about-layout">
+            <div class="section-label reveal"><span>01 / TENTANG PCC</span><span class="label-rule"></span></div>
+            <div class="about-content reveal">
+              <p class="kicker">Since 14 Agustus 1992</p>
+              <h2>Polytechnic Computer Club<br><span>Share Your Knowledge!</span></h2>
+              <div class="about-bottom">
+                <p class="body-copy">Polytechnic Computer Club (PCC) merupakan Unit Kegiatan Mahasiswa di Politeknik Negeri Semarang yang menjadi wadah bagi mahasiswa untuk belajar, berkembang, dan berkolaborasi dalam bidang teknologi dan komputer. PCC berkomitmen menciptakan lingkungan yang inovatif, adaptif, dan suportif melalui berbagai kegiatan, project, serta pengembangan keterampilan digital bagi anggota maupun sivitas akademika.</p>
+                <div class="about-aside"><span class="aside-mark">“</span><p>Teknologi berkembang ketika rasa ingin tahu bertemu dengan kemauan untuk mencoba.</p><span class="aside-caption">PCC — OUR SPIRIT</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section-layers" id="layers">
+          <div class="container layers-wrap">
+            <h2 class="layers-title reveal">7-layers PCC</h2>
+            <ol class="pyramid reveal" aria-label="Tujuh lapisan nilai PCC, dari atas ke bawah">
+              <li style="--n:0">Religious</li>
+              <li style="--n:1">Passion</li>
+              <li style="--n:2">Transparent</li>
+              <li style="--n:3">Sinergy</li>
+              <li style="--n:4">Care</li>
+              <li style="--n:5">Respect</li>
+              <li style="--n:6">Focus</li>
+            </ol>
+            <p class="layers-desc reveal">7-Layers PCC adalah filosofi yang menjadi dasar dari setiap kegiatan dan keputusan yang diambil oleh UKM PCC. Setiap lapisan mewakili nilai inti yang membimbing organisasi kami dalam mencapai tujuan dan misi.</p>
+          </div>
+        </section>
+
+        <section class="section vmx" id="visi-misi" aria-labelledby="vmxTitle">
+          <div class="vmx-bg" aria-hidden="true">
+            <div class="vmx-photo"></div>
+            <div class="vmx-tint"></div>
+            <div class="vmx-aurora"><i></i><i></i><i></i></div>
+            <div class="vmx-grid"></div>
+            <div class="vmx-grid vmx-grid-lit"></div>
+            <div class="vmx-spot"></div>
+            <canvas class="vmx-canvas"></canvas>
+            <div class="vmx-vignette"></div>
+          </div>
+
+          <div class="container vmx-inner">
+            <div class="vmx-head reveal">
+              <p class="kicker kicker-light">OUR DIRECTION</p>
+              <h2 id="vmxTitle">Visi <span>&amp;</span> Misi</h2>
+              <p class="vmx-lead">Arah yang kami tuju dan langkah yang kami jalani bersama sebagai satu komunitas.</p>
+            </div>
+
+            <div class="vmx-stage" id="vmxStage">
+              <article class="vmx-card vmx-visi" aria-label="Visi">
+                <div class="vmx-tilt">
+                  <div class="vmx-flip">
+                    <div class="vmx-face vmx-cover">
+                      <span class="vmx-cover-mark"><span class="vmx-cover-ring"></span><img src="/assets/logo-pcc.webp" alt="" class="vmx-cover-logo"></span>
+                      <span class="vmx-cover-title">VISI</span>
+                      <span class="vmx-cover-hint"><i></i>Scroll untuk membuka</span>
+                    </div>
+                    <div class="vmx-face vmx-front">
+                      <span class="vmx-glare"></span>
+                      <span class="vmx-watermark" aria-hidden="true">01</span>
+                      <div class="vmx-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle pathLength="1" cx="12" cy="12" r="3.2"/></svg>
+                      </div>
+                      <h3 class="vmx-title">VISI</h3>
+                      <span class="vmx-rule" aria-hidden="true"></span>
+                      <p class="vmx-text vmx-item" style="--i:0">Menjadikan UKM PCC sebagai wadah yang inovatif, adaptif, solutif, serta mengamalkan <b>7-Layers PCC</b> sebagai landasan berorganisasi.</p>
+                      <ul class="vmx-tags vmx-item" style="--i:1" aria-label="Kata kunci visi"><li>Inovatif</li><li>Adaptif</li><li>Solutif</li><li>7-Layers PCC</li></ul>
+                      <span class="vmx-flip-hint">Klik / ketuk untuk membalik kartu ↺</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="vmx-card vmx-misi" aria-label="Misi">
+                <div class="vmx-tilt">
+                  <div class="vmx-flip">
+                    <div class="vmx-face vmx-cover">
+                      <span class="vmx-cover-mark"><span class="vmx-cover-ring"></span><img src="/assets/logo-pcc.webp" alt="" class="vmx-cover-logo"></span>
+                      <span class="vmx-cover-title">MISI</span>
+                      <span class="vmx-cover-hint"><i></i>Scroll untuk membuka</span>
+                    </div>
+                    <div class="vmx-face vmx-front">
+                      <span class="vmx-glare"></span>
+                      <span class="vmx-watermark" aria-hidden="true">02</span>
+                      <div class="vmx-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle pathLength="1" cx="12" cy="12" r="9.2"/><circle pathLength="1" cx="12" cy="12" r="5.4"/><circle pathLength="1" cx="12" cy="12" r="1.6"/><path pathLength="1" d="M12 12l8-8M16.2 3.2l.6 4 4 .6"/></svg>
+                      </div>
+                      <h3 class="vmx-title">MISI</h3>
+                      <span class="vmx-rule" aria-hidden="true"></span>
+                      <ol class="vmx-list">
+                        <li class="vmx-item" style="--i:0"><span class="vmx-num">01</span><p>Menerapkan 7-Layers PCC dalam diri tiap anggota dalam setiap langkah.</p></li>
+                        <li class="vmx-item" style="--i:1"><span class="vmx-num">02</span><p>Membentuk SDM yang kritis dan inovatif, serta dapat menyelesaikan masalah secara efektif.</p></li>
+                        <li class="vmx-item" style="--i:2"><span class="vmx-num">03</span><p>Mengembangkan pengetahuan dan portofolio dalam bidang teknologi informasi dan komputer.</p></li>
+                        <li class="vmx-item" style="--i:3"><span class="vmx-num">04</span><p>Menanamkan jiwa loyalitas dan integritas dalam tiap anggota.</p></li>
+                      </ol>
+                      <span class="vmx-flip-hint">Klik / ketuk untuk membalik kartu ↺</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+          <canvas class="vmx-fx" aria-hidden="true"></canvas>
+        </section>
+
+        <section class="section section-blue" id="program">
+          <div class="container">
+            <div class="section-heading reveal">
+              <div><p class="kicker kicker-light">02 / WHAT WE EXPLORE</p><h2>Explore. Learn.<br><span>Create.</span></h2></div>
+              <p class="heading-side">Berbagai ruang eksplorasi untuk mengembangkan kemampuan, menemukan minat, dan membangun pengalaman di dunia teknologi.</p>
+            </div>
+            <div class="program-grid">
+              <article class="program-card reveal"><span class="program-number">01</span><div class="program-symbol">⟨/⟩</div><h3>Software</h3><p>Mempelajari pemrograman, pengembangan aplikasi web dan mobile, serta membangun solusi digital yang bermanfaat.</p><span class="card-arrow">↗</span></article>
+              <article class="program-card reveal"><span class="program-number">02</span><div class="program-symbol">⇄</div><h3>Network</h3><p>Mendalami jaringan komputer, konfigurasi perangkat, dan keamanan jaringan lewat praktik langsung.</p><span class="card-arrow">↗</span></article>
+              <article class="program-card reveal"><span class="program-number">03</span><div class="program-symbol">▷</div><h3>Multimedia</h3><p>Mengasah kreativitas dalam desain grafis, fotografi, videografi, dan konten digital yang menarik.</p><span class="card-arrow">↗</span></article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section-light" id="people">
+          <div class="container">
+            <div class="section-label reveal"><span>03 / THE PEOPLE</span><span class="label-rule"></span></div>
+            <div class="people-heading reveal">
+              <div><p class="kicker">ONE COMMUNITY, MANY IDEAS</p><h2>Meet the<br><span>PCC people.</span></h2></div>
+              <p class="body-copy">Kenali wajah-wajah yang menjadi bagian dari perjalanan Polytechnic Computer Club. Setiap anggota membawa cerita, semangat, dan potensi untuk tumbuh bersama.</p>
+            </div>
+            <div class="spotlight reveal" id="spotlight" aria-label="Pengurus inti"></div>
+
+            <div class="member-filter-block reveal">
+              <p class="kicker">CARI BERDASARKAN JABATAN &amp; DIVISI</p>
+              <div class="member-filters" id="memberFilters" role="group" aria-label="Filter jabatan dan divisi"></div>
+            </div>
+            <div class="member-toolbar reveal">
+              <div><span class="member-total" id="memberTotal">56</span><span class="member-total-label" id="memberTotalLabel">PROFIL ANGGOTA</span></div>
+              <label class="member-search"><span>⌕</span><input id="memberSearch" type="search" placeholder="Cari nama anggota..." autocomplete="off" aria-label="Cari nama anggota"></label>
+            </div>
+            <div class="member-grid" id="memberGrid" aria-live="polite"></div>
+            <p class="content-note member-note">Jabatan dan divisi mengikuti kartu profil kepengurusan PCC 2025/2026.</p>
+          </div>
+        </section>
+
+        <section class="section section-dark" id="activities">
+          <div class="container">
+            <div class="section-heading reveal">
+              <div><p class="kicker kicker-light">OUR ACTIVITIES</p><h2>Make things<br><span>happen.</span></h2></div>
+              <p class="heading-side">Belajar tidak berhenti di teori. Kegiatan menjadi ruang untuk mencoba, berdiskusi, berbagi, dan menghasilkan pengalaman.</p>
+            </div>
+            <div class="activity-list">
+               <article class="activity-row reveal"><span class="activity-index">01</span><div><h3>PCC class</h3><p>Salah satu program kerja UKM PCC yang bertujuan untuk berbagi ilmu pengetahuan tentang IT kepada mahasiswa Politeknik Negeri Semarang.</p></div><span class="activity-arrow">↗</span></article>
+              <article class="activity-row reveal"><span class="activity-index">02</span><div><h3>Raker</h3><p>Rapat Kerja adalah salah satu proker PCC yang bertujuan untuk membahas dan merencanakan kegiatan UKM PCC selama satu periode kepengurusan.</p></div><span class="activity-arrow">↗</span></article>
+              <article class="activity-row reveal"><span class="activity-index">03</span><div><h3>Regen</h3><p>Regenerasi (Regen) merupakan proses pemilihan umum yang dilakukan oleh seluruh anggota dan pengurus UKM PCC untuk memilih ketua umum berikutnya.</p></div><span class="activity-arrow">↗</span></article>
+              <article class="activity-row reveal"><span class="activity-index">04</span><div><h3>Sidum</h3><p>Sidang Umum (Sidum) adalah persidangan yang dilaksanakan oleh pengurus PCC baru dan lama guna membahas serta menetapkan aturan organisasi berdasarkan kesepakatan dan mufakat bersama.</p></div><span class="activity-arrow">↗</span></article>
+              <article class="activity-row reveal"><span class="activity-index">05</span><div><h3>Techcomfest</h3><p>adalah salah satu wujud misi dan peran aktif UKM Polytechnic Computer Club dalam mengikuti perkembangan teknologi dalam bidang IT.</p></div><span class="activity-arrow">↗</span></article>
+              <article class="activity-row reveal"><span class="activity-index">06</span><div><h3>Farewell</h3><p>Farewell Party adalah acara perpisahan pengurus UKM PCC Polines untuk mengapresiasi kinerja pengurus selama satu periode.</p></div><span class="activity-arrow">↗</span></article>
+              <article class="activity-row reveal"><span class="activity-index">07</span><div><h3>GTP</h3><p>Goes To Public (GTP) adalah kegiatan yang diselenggarakan PCC untuk pengabdian di masyarakat.</p></div><span class="activity-arrow">↗</span></article>
+            </div>
+            <p class="content-note">*Nama kegiatan akan diperbarui berdasarkan dokumentasi dan program kerja resmi PCC.</p>
+          </div>
+        </section>
+
+        <section class="section section-light" id="gallery">
+          <div class="container">
+            <div class="section-label reveal"><span>MOMENTS</span><span class="label-rule"></span></div>
+            <div class="gallery-heading reveal"><div><p class="kicker">CAPTURED EXPERIENCES</p><h2>Moments that<br><span>bring us closer.</span></h2></div><p class="body-copy">Potongan cerita dari proses belajar, kebersamaan, dan perjalanan komunitas PCC.</p></div>
+            <div class="gallery-filters" id="galleryFilters" role="group" aria-label="Kategori dokumentasi"></div>
+            <div class="gallery-grid" id="galleryGrid"></div>
+            <div class="gallery-more"><button type="button" id="galleryMore"></button></div>
+          </div>
+        </section>
+
+        <section class="join-section" id="join">
+          <div class="container join-inner reveal">
+            <p class="kicker kicker-light">YOUR NEXT CHAPTER STARTS HERE</p>
+            <h2>Curious minds<br><span>belong here.</span></h2>
+            <p>Temukan ruang untuk belajar, mencoba, dan berkembang bersama komunitas teknologi.</p>
+            <a class="button button-white" href="mailto:contact@pcc.example">Kenali PCC lebih dekat <span>↗</span></a>
+            <span class="join-orbit join-orbit-a"></span><span class="join-orbit join-orbit-b"></span>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="container footer-main">
+          <a class="brand footer-brand" href="#top"><img src="/assets/logo-pcc.webp" alt="Logo PCC" class="brand-logo"><span class="brand-name">PCC<span>POLYTECHNIC COMPUTER CLUB</span></span></a>
+          <p class="footer-statement">A community to learn,<br>build, and grow together.</p>
+          <div class="footer-links"><span>EXPLORE</span><a href="#about">Tentang PCC</a><a href="#people">Struktur</a><a href="#activities">Kegiatan</a><a href="#gallery">Galeri</a></div>
+          <div class="footer-links"><span>CONNECT</span><a href="#join">Hubungi PCC ↗</a><a href="#top">Kembali ke atas ↑</a></div>
+        </div>
+        <div class="container footer-bottom"><span>© <span id="year"></span> POLYTECHNIC COMPUTER CLUB</span><span>MADE TO LEARN. BUILT TO GROW.</span></div>
+      </footer>
+
+      <dialog class="lightbox" id="lightbox" aria-label="Pratinjau foto">
+        <button type="button" class="lightbox-close" data-action="close" aria-label="Tutup">✕</button>
+        <button type="button" class="lightbox-nav lightbox-prev" data-action="prev" aria-label="Foto sebelumnya">‹</button>
+        <figure><img id="lightboxImage" alt=""><figcaption><span id="lightboxCaption"></span><span id="lightboxCount"></span></figcaption></figure>
+        <button type="button" class="lightbox-nav lightbox-next" data-action="next" aria-label="Foto berikutnya">›</button>
+      </dialog>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
